@@ -11,6 +11,7 @@ const DEFAULT_URL = '';
 const urlInput = document.getElementById('url-input');
 const enabledCheckbox = document.getElementById('enabled-checkbox');
 const autoColorCheckbox = document.getElementById('auto-color-checkbox');
+const colorSchemeFieldsets = document.querySelectorAll('.color-scheme');
 const lightActiveColorInput = document.getElementById('light-active-color-input');
 const lightInactiveColorInput = document.getElementById('light-inactive-color-input');
 const darkActiveColorInput = document.getElementById('dark-active-color-input');
@@ -99,14 +100,13 @@ function updateUI() {
     enabledCheckbox.disabled = state.disabled;
     autoColorCheckbox.checked = state.autoColor;
     autoColorCheckbox.disabled = state.disabled;
+    colorSchemeFieldsets.forEach((fieldset) => {
+        fieldset.disabled = state.disabled || state.autoColor;
+    });
     lightActiveColorInput.value = state.lightActiveColor;
-    lightActiveColorInput.disabled = state.disabled || state.autoColor;
     lightInactiveColorInput.value = state.lightInactiveColor;
-    lightInactiveColorInput.disabled = state.disabled || state.autoColor;
     darkActiveColorInput.value = state.darkActiveColor;
-    darkActiveColorInput.disabled = state.disabled || state.autoColor;
     darkInactiveColorInput.value = state.darkInactiveColor;
-    darkInactiveColorInput.disabled = state.disabled || state.autoColor;
 }
 
 function handleColorChange(key) {

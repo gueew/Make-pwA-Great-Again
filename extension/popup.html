@@ -7,48 +7,101 @@
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <div class="container">
-        <div class="form-group">
-            <label for="url-input">URL</label>
-            <input type="text" id="url-input" readonly>
-        </div>
+    <main class="popup-shell">
+        <header class="brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M16 3.5a12.5 12.5 0 1 0 0 25h1.3a3 3 0 0 0 2.2-5.1 1.7 1.7 0 0 1 1.2-2.9H23a5.5 5.5 0 0 0 5.5-5.5C28.5 8.7 22.9 3.5 16 3.5Z" />
+                    <circle cx="10.5" cy="13" r="1.7" />
+                    <circle cx="15.7" cy="9.5" r="1.7" />
+                    <circle cx="21" cy="12.2" r="1.7" />
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <strong>Colorful PWA</strong>
+                <span>Window color controls</span>
+            </span>
+            <span class="version" id="version"></span>
+        </header>
 
-        <div class="form-group">
-            <label class="checkbox-label">
-                <input type="checkbox" id="enabled-checkbox">
-                <span>Enabled</span>
+        <section class="site-card" aria-label="Current website">
+            <span class="site-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M3.8 12h16.4M12 3.5a13 13 0 0 1 0 17M12 3.5a13 13 0 0 0 0 17" />
+                </svg>
+            </span>
+            <span class="site-copy">
+                <span class="eyebrow">Current website</span>
+                <input type="text" id="url-input" readonly aria-label="Current website address">
+            </span>
+        </section>
+
+        <section class="settings-card" aria-label="Color settings">
+            <label class="setting-row">
+                <span class="setting-copy">
+                    <strong>Title bar color</strong>
+                    <span>Apply color settings to this website</span>
+                </span>
+                <span class="switch-control">
+                    <input type="checkbox" id="enabled-checkbox" role="switch">
+                    <span class="switch-track" aria-hidden="true"></span>
+                </span>
             </label>
-            <label class="checkbox-label">
-                <input type="checkbox" id="auto-color-checkbox">
-                <span>Match page header color automatically</span>
+            <label class="setting-row">
+                <span class="setting-copy">
+                    <strong>Match page header</strong>
+                    <span>Sample the visible colors at the top</span>
+                </span>
+                <span class="switch-control">
+                    <input type="checkbox" id="auto-color-checkbox" role="switch">
+                    <span class="switch-track" aria-hidden="true"></span>
+                </span>
             </label>
-        </div>
+        </section>
 
-        <fieldset class="color-scheme">
-            <legend>Light mode</legend>
-            <div class="form-group">
-                <label for="light-active-color-input">Active Color</label>
-                <input type="color" id="light-active-color-input" value="#FFFFFF">
+        <section class="palette-section" aria-labelledby="palette-title">
+            <div class="section-heading">
+                <span>
+                    <h2 id="palette-title">Custom colors</h2>
+                    <span>Fine-tune active and inactive windows</span>
+                </span>
             </div>
-            <div class="form-group">
-                <label for="light-inactive-color-input">Inactive Color</label>
-                <input type="color" id="light-inactive-color-input" value="#D3D3D3">
-            </div>
-        </fieldset>
 
-        <fieldset class="color-scheme">
-            <legend>Dark mode</legend>
-            <div class="form-group">
-                <label for="dark-active-color-input">Active Color</label>
-                <input type="color" id="dark-active-color-input" value="#202124">
-            </div>
-            <div class="form-group">
-                <label for="dark-inactive-color-input">Inactive Color</label>
-                <input type="color" id="dark-inactive-color-input" value="#303134">
-            </div>
-        </fieldset>
-    </div>
-    <div><br /><a href="https://github.com/antoinel12/ColorfulPWA" target="_blank">ColorfulPWA</a> <span id="version"></span></div>
+            <fieldset class="color-scheme light-scheme">
+                <legend>Light appearance</legend>
+                <div class="color-grid">
+                    <label class="color-option" for="light-active-color-input">
+                        <span>Active</span>
+                        <input type="color" id="light-active-color-input" value="#FFFFFF" aria-label="Light mode active color">
+                    </label>
+                    <label class="color-option" for="light-inactive-color-input">
+                        <span>Inactive</span>
+                        <input type="color" id="light-inactive-color-input" value="#D3D3D3" aria-label="Light mode inactive color">
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="color-scheme dark-scheme">
+                <legend>Dark appearance</legend>
+                <div class="color-grid">
+                    <label class="color-option" for="dark-active-color-input">
+                        <span>Active</span>
+                        <input type="color" id="dark-active-color-input" value="#202124" aria-label="Dark mode active color">
+                    </label>
+                    <label class="color-option" for="dark-inactive-color-input">
+                        <span>Inactive</span>
+                        <input type="color" id="dark-inactive-color-input" value="#303134" aria-label="Dark mode inactive color">
+                    </label>
+                </div>
+            </fieldset>
+        </section>
+
+        <footer class="popup-footer">
+            <a href="https://github.com/gueew/Make-pwA-Great-Again" target="_blank" rel="noopener noreferrer">About this extension</a>
+            <span>Colorful PWA</span>
+        </footer>
+    </main>
 
     <script src="popup.js"></script>
 </body>
