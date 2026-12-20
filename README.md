@@ -1,6 +1,14 @@
-![BetterPWA](README/banner.png)
-# BetterPWA
-ColorfulPWA is a Chromium based browser extension that let you choose title bar color.
+<p align="center">
+  <img src="extension/icons/icon128.png" alt="BestPWA icon" width="80">
+</p>
+
+<h1 align="center">BestPWA</h1>
+
+<p align="center">
+  <img src="README/screenshot.png" alt="BestPWA popup interface" width="360">
+</p>
+
+BestPWA is a Chromium browser extension that lets you choose a PWA window's title bar color.
 
 ***This extension requires that you create shortcut as an app (in single window) for the website you are intending to change the color.*** 
 See https://support.google.com/chrome_webstore/answer/3060053?hl=en for more details.
