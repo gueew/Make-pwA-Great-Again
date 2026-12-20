@@ -4,7 +4,7 @@ let offscreenCreated = false;
 let darkModeState = false;
 
 chrome.runtime.onInstalled.addListener(() => {
-    console.log('Colorful PWA extension installed');
+    console.log('BestPWA extension installed');
     createOffscreenDocument();
 });
 

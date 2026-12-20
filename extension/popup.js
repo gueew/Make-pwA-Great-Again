@@ -10,6 +10,8 @@ const DEFAULT_URL = '';
 // UI Elements
 const urlInput = document.getElementById('url-input');
 const enabledCheckbox = document.getElementById('enabled-checkbox');
+const autoColorCheckbox = document.getElementById('auto-color-checkbox');
+const colorSchemeFieldsets = document.querySelectorAll('.color-scheme');
 const lightActiveColorInput = document.getElementById('light-active-color-input');
 const lightInactiveColorInput = document.getElementById('light-inactive-color-input');
 const darkActiveColorInput = document.getElementById('dark-active-color-input');
@@ -23,6 +25,7 @@ chrome.runtime.getManifest().version && (versionSpan.textContent = `v${chrome.ru
 let state = {
     disabled: DEFAULT_DISABLED,
     enabled: DEFAULT_ENABLED,
+    autoColor: false,
     lightActiveColor: DEFAULT_LIGHT_ACTIVE_COLOR,
     lightInactiveColor: DEFAULT_LIGHT_INACTIVE_COLOR,
     darkActiveColor: DEFAULT_DARK_ACTIVE_COLOR,
@@ -38,6 +41,7 @@ darkInactiveColorInput.addEventListener('change', handleColorChange('darkInactiv
 
 // Handle enabled checkbox
 enabledCheckbox.addEventListener('change', handleEnabledChange);
+autoColorCheckbox.addEventListener('change', handleAutoColorChange);
 
 // Initialize popup
 function init() {
@@ -53,6 +57,7 @@ function init() {
                     setState({
                         disabled: true,
                         enabled: DEFAULT_ENABLED,
+                        autoColor: false,
                         lightActiveColor: DEFAULT_LIGHT_ACTIVE_COLOR,
                         lightInactiveColor: DEFAULT_LIGHT_INACTIVE_COLOR,
                         darkActiveColor: DEFAULT_DARK_ACTIVE_COLOR,
@@ -69,6 +74,7 @@ function init() {
                     setState({
                         disabled: DEFAULT_DISABLED,
                         enabled: urlData.enabled ?? DEFAULT_ENABLED,
+                        autoColor: urlData.autoColor ?? false,
                         lightActiveColor: urlData.lightActiveColor ?? urlData.activeColor ?? urlData.color ?? DEFAULT_LIGHT_ACTIVE_COLOR,
                         lightInactiveColor: urlData.lightInactiveColor ?? urlData.inactiveColor ?? urlData.color ?? DEFAULT_LIGHT_INACTIVE_COLOR,
                         darkActiveColor: urlData.darkActiveColor ?? urlData.activeColor ?? urlData.color ?? DEFAULT_DARK_ACTIVE_COLOR,
@@ -92,14 +98,15 @@ function updateUI() {
     urlInput.disabled = state.disabled;
     enabledCheckbox.checked = state.enabled;
     enabledCheckbox.disabled = state.disabled;
+    autoColorCheckbox.checked = state.autoColor;
+    autoColorCheckbox.disabled = state.disabled;
+    colorSchemeFieldsets.forEach((fieldset) => {
+        fieldset.disabled = state.disabled || state.autoColor;
+    });
     lightActiveColorInput.value = state.lightActiveColor;
-    lightActiveColorInput.disabled = state.disabled;
     lightInactiveColorInput.value = state.lightInactiveColor;
-    lightInactiveColorInput.disabled = state.disabled;
     darkActiveColorInput.value = state.darkActiveColor;
-    darkActiveColorInput.disabled = state.disabled;
     darkInactiveColorInput.value = state.darkInactiveColor;
-    darkInactiveColorInput.disabled = state.disabled;
 }
 
 function handleColorChange(key) {
@@ -120,10 +127,19 @@ function handleEnabledChange(event) {
     saveState();
 }
 
+function handleAutoColorChange(event) {
+    setState({
+        ...state,
+        autoColor: event.target.checked
+    });
+    saveState();
+}
+
 function saveState() {
     if (state.url !== '') {
         const settings = {
             enabled: state.enabled,
+            autoColor: state.autoColor,
             lightActiveColor: state.lightActiveColor,
             lightInactiveColor: state.lightInactiveColor,
             darkActiveColor: state.darkActiveColor,
