@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful PWA</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-group">
+            <label for="url-input">URL</label>
+            <input type="text" id="url-input" readonly>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="enabled-checkbox">
+                <span>Enabled</span>
+            </label>
+        </div>
+
+        <fieldset class="color-scheme">
+            <legend>Light mode</legend>
+            <div class="form-group">
+                <label for="light-active-color-input">Active Color</label>
+                <input type="color" id="light-active-color-input" value="#FFFFFF">
+            </div>
+            <div class="form-group">
+                <label for="light-inactive-color-input">Inactive Color</label>
+                <input type="color" id="light-inactive-color-input" value="#D3D3D3">
+            </div>
+        </fieldset>
+
+        <fieldset class="color-scheme">
+            <legend>Dark mode</legend>
+            <div class="form-group">
+                <label for="dark-active-color-input">Active Color</label>
+                <input type="color" id="dark-active-color-input" value="#202124">
+            </div>
+            <div class="form-group">
+                <label for="dark-inactive-color-input">Inactive Color</label>
+                <input type="color" id="dark-inactive-color-input" value="#303134">
+            </div>
+        </fieldset>
+    </div>
+    <div><br /><a href="https://github.com/antoinel12/ColorfulPWA" target="_blank">ColorfulPWA</a> <span id="version"></span></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
