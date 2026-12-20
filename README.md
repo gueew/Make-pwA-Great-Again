@@ -1,5 +1,5 @@
-![ColorfulPWA](README/banner.png)
-# ColorfulPWA
+![BetterPWA](README/banner.png)
+# BetterPWA
 ColorfulPWA is a Chromium based browser extension that let you choose title bar color.
 
 ***This extension requires that you create shortcut as an app (in single window) for the website you are intending to change the color.*** 
@@ -13,13 +13,10 @@ You can also use it to easily distinguish windows when you have lots of them ope
 
 No data is sent to a webserver, all informations are stored locally on your device.
 
-![Chrome](https://img.shields.io/chrome-web-store/users/kecpjkejogdfaibpnfeomdiodibnojll)
+
 
 ## Install
 
-[![Download for Brave](https://img.shields.io/badge/Download-Brave-orange)](https://chrome.google.com/webstore/detail/kecpjkejogdfaibpnfeomdiodibnojll/)
-[![Download for Chrome](https://img.shields.io/badge/Download-Chrome-green)](https://chrome.google.com/webstore/detail/kecpjkejogdfaibpnfeomdiodibnojll/)
-[![Download for Edge](https://img.shields.io/badge/Download-Edge-blue)](https://microsoftedge.microsoft.com/addons/detail/colorfulpwa/pjnppcoednjegfdjpnffdjbehidcfjml)
 
 ## Licence
 This project is licensed under the AGPL-3.0 License - see the LICENSE.md file for details
